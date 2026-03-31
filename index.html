@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — ColorSense</title>
+  <meta name="description" content="Privacy Policy for ColorSense — Color Picker & Eyedropper Chrome Extension. We collect zero user data.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='url(%23g)'/><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%238b5cf6'/><stop offset='100%25' stop-color='%23ec4899'/></linearGradient></defs><text x='50' y='68' font-size='48' font-weight='bold' fill='white' text-anchor='middle' font-family='Arial'>CS</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #06080f;
+      --bg-secondary: #0c1221;
+      --bg-card: rgba(15, 23, 42, 0.6);
+      --border: rgba(139, 92, 246, 0.15);
+      --border-hover: rgba(139, 92, 246, 0.3);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #8b5cf6;
+      --accent-pink: #ec4899;
+      --accent-glow: rgba(139, 92, 246, 0.15);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Animated Background ── */
+    .bg-effects {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-effects .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.25;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .bg-effects .orb-1 {
+      width: 600px;
+      height: 600px;
+      background: var(--accent);
+      top: -200px;
+      right: -100px;
+      animation-delay: 0s;
+    }
+
+    .bg-effects .orb-2 {
+      width: 500px;
+      height: 500px;
+      background: var(--accent-pink);
+      bottom: -150px;
+      left: -100px;
+      animation-delay: -7s;
+    }
+
+    .bg-effects .orb-3 {
+      width: 350px;
+      height: 350px;
+      background: #3b82f6;
+      top: 50%;
+      left: 50%;
+      animation-delay: -14s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -40px) scale(1.05); }
+      66% { transform: translate(-20px, 20px) scale(0.95); }
+    }
+
+    /* ── Grid Pattern ── */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: 
+        linear-gradient(rgba(139, 92, 246, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 92, 246, 0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* ── Layout ── */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ── Navigation ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 16px 0;
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      background: rgba(6, 8, 15, 0.75);
+      border-bottom: 1px solid var(--border);
+    }
+
+    nav .wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .nav-logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-pink));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: white;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      background: linear-gradient(135deg, var(--accent), var(--accent-pink));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-badge {
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      background: var(--accent-glow);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ── Hero Section ── */
+    .hero {
+      padding: 80px 0 40px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      background: var(--accent-glow);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #22c55e;
+      animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+      50% { opacity: 0.8; box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 .gradient-text {
+      background: linear-gradient(135deg, var(--accent), var(--accent-pink), #f97316);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    /* ── Last Updated ── */
+    .last-updated {
+      text-align: center;
+      padding: 20px 0 48px;
+    }
+
+    .last-updated span {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      padding: 8px 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    /* ── Content Sections ── */
+    .content {
+      padding-bottom: 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .section {
+      background: var(--bg-card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .section:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 0 40px rgba(139, 92, 246, 0.05);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .section-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--accent-glow);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .section-header h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .section p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .section ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .section li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .section li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+      margin-top: 9px;
+    }
+
+    /* ── Permissions Table ── */
+    .permissions-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .perm-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .perm-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .perm-name {
+      font-family: 'SFMono-Regular', 'Consolas', 'Liberation Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-glow);
+      padding: 3px 10px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .perm-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* ── Highlight Box ── */
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.08), rgba(34, 197, 94, 0.03));
+      border: 1px solid rgba(34, 197, 94, 0.2);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 16px 0 4px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .highlight-box .icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .highlight-box p {
+      color: #86efac;
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+      text-align: center;
+    }
+
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .footer-logo {
+      width: 28px;
+      height: 28px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-pink));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 11px;
+      color: white;
+    }
+
+    .footer-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    footer p {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    footer a:hover {
+      color: var(--accent-pink);
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .hero {
+        padding: 48px 0 24px;
+      }
+
+      .section {
+        padding: 24px 20px;
+      }
+
+      .perm-item {
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .nav-badge {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Effects -->
+  <div class="bg-effects">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="bg-grid"></div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="wrapper">
+      <a href="#" class="nav-brand">
+        <div class="nav-logo">CS</div>
+        <span class="nav-name">ColorSense</span>
+      </a>
+      <span class="nav-badge">Chrome Extension</span>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrapper">
+      <div class="hero-badge">
+        <span class="dot"></span>
+        Your privacy is protected
+      </div>
+      <h1><span class="gradient-text">Privacy Policy</span></h1>
+      <p>ColorSense is built with a privacy-first approach. We collect zero personal data — your colors, your device, your business.</p>
+    </div>
+  </section>
+
+  <!-- Last Updated -->
+  <div class="last-updated">
+    <span>Last updated: March 31, 2026</span>
+  </div>
+
+  <!-- Content -->
+  <div class="wrapper content">
+
+    <!-- Section 1: Overview -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🛡️</div>
+        <h2>Our Commitment</h2>
+      </div>
+      <p>ColorSense ("we", "our", "the extension") is a color picker and eyedropper tool for Google Chrome. We are committed to protecting your privacy.</p>
+      <div class="highlight-box">
+        <span class="icon">✅</span>
+        <p>ColorSense does NOT collect, store, transmit, or share any personal information or browsing data. Period.</p>
+      </div>
+    </div>
+
+    <!-- Section 2: Data Collection -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">📊</div>
+        <h2>Data Collection</h2>
+      </div>
+      <p>We believe in complete transparency. Here's exactly what ColorSense does and does not do:</p>
+      <ul>
+        <li><strong style="color: var(--text-primary);">No personal data collected</strong> — we don't know who you are</li>
+        <li><strong style="color: var(--text-primary);">No browsing history tracked</strong> — we don't monitor what sites you visit</li>
+        <li><strong style="color: var(--text-primary);">No analytics or telemetry</strong> — we don't measure your usage</li>
+        <li><strong style="color: var(--text-primary);">No cookies</strong> — we don't track sessions</li>
+        <li><strong style="color: var(--text-primary);">No external network requests</strong> — nothing leaves your browser</li>
+      </ul>
+    </div>
+
+    <!-- Section 3: Local Storage -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">💾</div>
+        <h2>Local Data Storage</h2>
+      </div>
+      <p>ColorSense stores a small amount of data <strong style="color: var(--text-primary);">locally on your device</strong> using Chrome's built-in <code style="background: rgba(139,92,246,0.15); padding: 2px 8px; border-radius: 4px; font-size: 0.85em; color: var(--accent);">chrome.storage.local</code> API:</p>
+      <ul>
+        <li><strong style="color: var(--text-primary);">Color history</strong> — your recently picked colors for quick access</li>
+        <li><strong style="color: var(--text-primary);">User preferences</strong> — sampling size settings</li>
+      </ul>
+      <p>This data never leaves your device. It is not sent to any server, cloud service, or third party. You can clear this data at any time by removing the extension.</p>
+    </div>
+
+    <!-- Section 4: Permissions -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🔑</div>
+        <h2>Permissions Explained</h2>
+      </div>
+      <p>ColorSense requests only the minimum permissions necessary to function. Here's exactly what each permission does:</p>
+      <div class="permissions-grid">
+        <div class="perm-item">
+          <span class="perm-name">activeTab</span>
+          <span class="perm-desc">Accesses only the current tab — and only when you click "Pick Color" or use the keyboard shortcut. No background access.</span>
+        </div>
+        <div class="perm-item">
+          <span class="perm-name">storage</span>
+          <span class="perm-desc">Saves your color history and preferences locally on your device. No data is sent externally.</span>
+        </div>
+        <div class="perm-item">
+          <span class="perm-name">clipboardWrite</span>
+          <span class="perm-desc">Copies color codes (HEX, RGB, HSL) to your clipboard when you click a value. That's it.</span>
+        </div>
+        <div class="perm-item">
+          <span class="perm-name">scripting</span>
+          <span class="perm-desc">Injects the eyedropper overlay and magnifier onto the webpage when you initiate color picking.</span>
+        </div>
+        <div class="perm-item">
+          <span class="perm-name">sidePanel</span>
+          <span class="perm-desc">Displays the extension's interface in Chrome's built-in side panel alongside your current page.</span>
+        </div>
+        <div class="perm-item">
+          <span class="perm-name">host_permissions</span>
+          <span class="perm-desc">Captures a screenshot of the visible tab for pixel-level color sampling. No page content or data is stored or transmitted.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 5: Third-Party Services -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🔗</div>
+        <h2>Third-Party Services</h2>
+      </div>
+      <p>ColorSense does not integrate with, send data to, or receive data from any third-party services, analytics platforms, advertising networks, or data brokers.</p>
+      <p>The only external resource loaded is <strong style="color: var(--text-primary);">Google Fonts</strong> (Inter and JetBrains Mono) for UI typography when the side panel is open.</p>
+    </div>
+
+    <!-- Section 6: Children's Privacy -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">👶</div>
+        <h2>Children's Privacy</h2>
+      </div>
+      <p>ColorSense does not knowingly collect any information from children under the age of 13. Since we collect no data from any user, this naturally extends to all age groups.</p>
+    </div>
+
+    <!-- Section 7: Changes -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">📝</div>
+        <h2>Changes to This Policy</h2>
+      </div>
+      <p>If we ever update this privacy policy, the changes will be reflected on this page with an updated date. Major changes will also be communicated through extension update notes.</p>
+      <p>We will never change our core principle: <strong style="color: var(--text-primary);">ColorSense will never collect your personal data.</strong></p>
+    </div>
+
+    <!-- Section 8: Contact -->
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">📧</div>
+        <h2>Contact Us</h2>
+      </div>
+      <p>If you have any questions, concerns, or feedback about this privacy policy or ColorSense, please reach out to us:</p>
+      <p style="margin-top: 8px;">
+        <strong style="color: var(--text-primary);">Email:</strong> 
+        <a href="mailto:contact.shariar.cse@gmail.com" style="color: var(--accent); text-decoration: none;">contact.shariar.cse@gmail.com</a>
+      </p>
+      <p>We typically respond within 24–48 hours.</p>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="wrapper">
+      <div class="footer-brand">
+        <div class="footer-logo">CS</div>
+        <span class="footer-name">ColorSense</span>
+      </div>
+      <p>Color Picker & Eyedropper — Chrome Extension</p>
+      <p>© 2026 ColorSense. All rights reserved.</p>
+      <p style="margin-top: 12px;">
+        <a href="https://chrome.google.com/webstore" target="_blank" rel="noopener">Chrome Web Store</a>
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
